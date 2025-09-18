@@ -1,0 +1,20 @@
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1200;">
+  <ngb-toast
+    *ngFor="let notification of notifications; trackBy: trackByFn"
+    [class]="getToastClass(notification.type)"
+    [autohide]="notification.duration !== 0"
+    [delay]="notification.duration || 5000"
+    (hidden)="removeNotification(notification.id)">
+    
+    <ng-template ngbToastHeader>
+      <div class="d-flex align-items-center w-100">
+        <i [class]="getIconClass(notification.type)" class="me-2"></i>
+        <strong class="me-auto">{{ notification.title }}</strong>
+      </div>
+    </ng-template>
+    
+    <div *ngIf="notification.message">
+      {{ notification.message }}
+    </div>
+  </ngb-toast>
+</div>

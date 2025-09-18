@@ -1,0 +1,128 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+
+
+      <!-- Error State -->
+      <div *ngIf="error && !loading" class="row">
+        <div class="col-12">
+          <ngb-alert type="danger" [dismissible]="false" class="text-center">
+            <i class="bi bi-exclamation-triangle fs-1 d-block mb-3"></i>
+            <h4>Ops! Algo deu errado</h4>
+            <p class="mb-3">{{ error }}</p>
+            <button type="button" class="btn btn-primary" (click)="goBack()">
+              <i class="bi bi-arrow-left me-2"></i>
+              Voltar para Lista
+            </button>
+          </ngb-alert>
+        </div>
+      </div>
+
+      <!-- Event Details -->
+      <div *ngIf="event && !loading && !error">
+        
+        <!-- Header -->
+        <div class="d-flex align-items-center mb-4">
+          <button type="button" class="btn btn-link text-primary p-0 me-3" (click)="goBack()">
+            <i class="bi bi-arrow-left fs-3"></i>
+          </button>
+          <div class="flex-grow-1">
+            <h1 class="mb-2">{{ event.title }}</h1>
+          </div>
+        </div>
+
+        <!-- Main Content Card -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            
+            <!-- Date and Time Section -->
+            <div class="row mb-4">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <div class="info-section">
+                  <div class="info-icon">
+                    <i class="bi bi-calendar3"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="info-label">Data</h6>
+                    <p class="info-value">{{ formatDateTime(event.eventDateTime).date }}</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="info-section">
+                  <div class="info-icon">
+                    <i class="bi bi-clock"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="info-label">Horário</h6>
+                    <p class="info-value">{{ formatDateTime(event.eventDateTime).time }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Section -->
+            <div *ngIf="event.location" class="row mb-4">
+              <div class="col-12">
+                <div class="info-section">
+                  <div class="info-icon">
+                    <i class="bi bi-geo-alt"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="info-label">Local</h6>
+                    <p class="info-value">{{ event.location }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description Section -->
+            <div *ngIf="event.description" class="row mb-4">
+              <div class="col-12">
+                <div class="info-section">
+                  <div class="info-icon">
+                    <i class="bi bi-file-text"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="info-label">Descrição</h6>
+                    <div class="description-content">
+                      <p *ngFor="let paragraph of formatDescription(event.description)" class="mb-2">
+                        {{ paragraph }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              
+              <button type="button" class="btn btn-primary btn-lg" (click)="editEvent()">
+                <i class="bi bi-pencil me-2"></i>
+                Editar Evento
+              </button>
+              
+              <button 
+                type="button" 
+                class="btn btn-outline-danger btn-lg"
+                (click)="deleteEvent()"
+                [disabled]="deleting">
+                <span *ngIf="deleting" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!deleting" class="bi bi-trash me-2"></i>
+                {{ deleting ? 'Excluindo...' : 'Excluir Evento' }}
+              </button>
+              
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

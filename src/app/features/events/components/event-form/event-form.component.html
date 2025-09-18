@@ -1,0 +1,133 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div *ngIf="!loading" class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center">
+            <button type="button" class="btn btn-link text-white p-0 me-3" (click)="onCancel()">
+              <i class="bi bi-arrow-left fs-4"></i>
+            </button>
+            <h4 class="mb-0">
+              <i class="bi bi-calendar-plus me-2"></i>
+              {{ isEditMode ? 'Editar Evento' : 'Novo Evento' }}
+            </h4>
+          </div>
+        </div>
+
+        <div class="card-body p-4">
+          <ngb-alert *ngIf="error" type="danger" [dismissible]="false" class="mb-4">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </ngb-alert>
+
+          <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="mb-4">
+              <label for="title" class="form-label">
+                Título *
+              </label>
+              <input
+                type="text"
+                id="title"
+                class="form-control form-control-lg"
+                [class.is-invalid]="hasFieldError('title')"
+                formControlName="title"
+                placeholder="Digite o título do evento"
+                maxlength="100">
+              <div class="d-flex justify-content-between mt-1">
+                <div *ngIf="hasFieldError('title')" class="invalid-feedback d-block">
+                  {{ getFieldError('title') }}
+                </div>
+                <small class="text-muted ms-auto">
+                  {{ getCharacterCount('title') }}/100 caracteres
+                </small>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <label for="eventDateTime" class="form-label">
+                  Data e Hora *
+                </label>
+                <input
+                  type="datetime-local"
+                  id="eventDateTime"
+                  class="form-control form-control-lg"
+                  [class.is-invalid]="hasFieldError('eventDateTime')"
+                  formControlName="eventDateTime">
+                <div *ngIf="hasFieldError('eventDateTime')" class="invalid-feedback">
+                  {{ getFieldError('eventDateTime') }}
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="location" class="form-label">
+                  Local
+                </label>
+                <input
+                  type="text"
+                  id="location"
+                  class="form-control form-control-lg"
+                  [class.is-invalid]="hasFieldError('location')"
+                  formControlName="location"
+                  placeholder="Digite o local do evento"
+                  maxlength="200">
+                <div class="d-flex justify-content-between mt-1">
+                  <div *ngIf="hasFieldError('location')" class="invalid-feedback d-block">
+                    {{ getFieldError('location') }}
+                  </div>
+                  <small class="text-muted ms-auto">
+                    {{ getCharacterCount('location') }}/200 caracteres
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="description" class="form-label">
+                Descrição
+              </label>
+              <textarea
+                id="description"
+                class="form-control"
+                [class.is-invalid]="hasFieldError('description')"
+                formControlName="description"
+                rows="4"
+                placeholder="Digite uma descrição para o evento"
+                maxlength="1000"></textarea>
+              <div class="d-flex justify-content-between mt-1">
+                <div *ngIf="hasFieldError('description')" class="invalid-feedback d-block">
+                  {{ getFieldError('description') }}
+                </div>
+                <small class="text-muted ms-auto">
+                  {{ getCharacterCount('description') }}/1000 caracteres
+                </small>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 justify-content-end pt-3 border-top">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-lg"
+                (click)="onCancel()"
+                [disabled]="submitting">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar
+              </button>
+              
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg"
+                [disabled]="eventForm.invalid || submitting">
+                <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!submitting" class="bi bi-check-circle me-2"></i>
+                {{ submitting 
+                  ? (isEditMode ? 'Atualizando...' : 'Criando...') 
+                  : (isEditMode ? 'Atualizar Evento' : 'Criar Evento') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
